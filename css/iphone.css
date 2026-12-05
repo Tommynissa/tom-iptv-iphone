@@ -1,0 +1,113 @@
+/* Les commandes du lecteur restent accessibles autour de l’encoche et de la barre d’accueil. */
+.video-head {
+  top: calc(12px + env(safe-area-inset-top));
+  left: calc(12px + env(safe-area-inset-left));
+  right: calc(12px + env(safe-area-inset-right));
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 16px;
+}
+.video-bottom {
+  left: calc(12px + env(safe-area-inset-left));
+  right: calc(12px + env(safe-area-inset-right));
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  font-size: 16px;
+}
+.video-controls { padding: 10px; }
+.video-buttons { flex-wrap: wrap; gap: 6px; }
+.video-buttons[hidden] { display: none; }
+.video-buttons .video-command, .video-failure .video-command {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 8px 12px;
+  font-size: 14px;
+  background: #192637;
+}
+.video-buttons .video-command[hidden] { display: none; }
+.video-timeline { gap: 8px; }
+.video-timeline input { min-height: 32px; }
+#timeline-help { font-size: 12px; }
+#live-controls { pointer-events: auto; }
+#video-live-programme { max-width: 85%; }
+input, select { max-width: 100%; }
+
+@media (max-width: 950px) {
+  .app-shell, .login-page { height: 100dvh; }
+  .login-page {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    justify-items: center;
+    gap: 8px;
+    padding: calc(12px + env(safe-area-inset-top)) max(14px, env(safe-area-inset-right))
+      calc(16px + env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+  }
+  .login-intro .brand-logo { width: 120px; }
+  .login-card { padding: 18px; }
+  .login-card h2 { font-size: 24px; }
+  .login-card input:not([type=checkbox]), .account-form input, .searchbox, .select {
+    font-size: 16px;
+    min-height: 44px;
+  }
+  .topbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    height: auto;
+    gap: 0 8px;
+    padding: env(safe-area-inset-top) max(12px, env(safe-area-inset-right)) 4px
+      max(12px, env(safe-area-inset-left));
+  }
+  .topbar .brand-logo { width: 88px; height: 44px; }
+  .header-tools { grid-column: 2; grid-row: 1; }
+  .topnav {
+    grid-column: 1 / -1;
+    overflow-x: auto;
+    justify-content: flex-start;
+    gap: 4px;
+    scrollbar-width: none;
+  }
+  .topnav .nav-btn { flex: 0 0 auto; }
+  .nav-btn, .button, .icon-btn, .chip, .category { min-height: 44px; font-size: 15px; }
+  .page {
+    padding: 12px max(12px, env(safe-area-inset-right))
+      calc(20px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  }
+  .library-layout, .live-layout, .settings-layout { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .library-side, .live-channel-sidebar { position: static; min-width: 0; max-height: none; }
+  .library-categories { display: flex; overflow-x: auto; gap: 6px; }
+  .library-categories .category { flex: 0 0 auto; width: auto; max-width: 240px; margin: 0; }
+  .hero, .hero-wide, .library-featured .hero { height: auto; min-height: 220px; padding: 16px; }
+  .hero h1, .hero-wide h1, .library-featured .hero h1 { font-size: clamp(23px, 6vw, 36px); }
+  .hero p, .library-featured .hero p { font-size: 15px; }
+  .hero-wide .hero-copy { max-width: 100%; }
+  .rail-head h2, .section-head h2 { font-size: 21px; }
+  .rail-head small { display: none; }
+  .rail-row { gap: 10px; }
+  .rail-row .rail-card { flex: 0 0 126px; width: 126px; min-width: 0; }
+  .channel-card .poster { height: 94px; }
+  .tile-caption strong, .tile-caption span { font-size: 14px; }
+  .listing, .library-content .listing {
+    grid-template-columns: repeat(auto-fill, minmax(125px, 1fr));
+    gap: 10px;
+  }
+  .series-detail, .film-detail, .settings-panel { padding: 14px; }
+  .detail-hero, .series-detail .detail-hero { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .detail-side .detail-poster { max-width: 150px; height: auto; aspect-ratio: 2/3; }
+  .detail-copy h1, .series-detail .detail-copy h1 { font-size: 26px; overflow-wrap: anywhere; }
+  .detail-copy p { font-size: 16px; }
+  .episode-row { grid-template-columns: 70px minmax(0, 1fr); gap: 8px; padding: 8px; }
+  .episode-row > :nth-child(3) { grid-column: 2; }
+  .live-guide-art { display: none; }
+  .live-guide-banner { min-height: 110px; padding: 12px; }
+  .live-guide-copy strong { font-size: 22px; }
+  .guide-viewport { --station-width: 105px; max-height: 55dvh; }
+  .guide-station { padding: 6px; }
+  .guide-station img { width: 26px; }
+  .guide-station span { font-size: 12px; }
+  .overlay {
+    padding: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right))
+      max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+  }
+  .overlay .modal { max-height: 88dvh; padding: 14px; }
+  .modal h2 { font-size: 23px; }
+}

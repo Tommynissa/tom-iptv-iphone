@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#10141d" />
+  <title>TOM IPTV</title>
+  <link rel="icon" href="icon.png" />
+  <link rel="stylesheet" href="css/app.css" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="assets/icon-180.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="stylesheet" href="css/iphone.css" />
+  <script src="js/catalog.js" defer></script>
+  <script src="js/xtream.js" defer></script>
+  <script src="js/tmdb.js" defer></script>
+  <script src="js/tvmaze.js" defer></script>
+  <script src="js/player.js" defer></script>
+  <script src="js/seek-thumbnails.js" defer></script>
+  <script src="js/continue.js" defer></script>
+  <script src="js/epg.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <main id="root">
+    <div class="splash"><img class="splash-logo" src="assets/logo.png" alt="TOM IPTV"><p>Chargement de TOM IPTV…</p></div>
+  </main>
+  <div id="videoLayer" class="video-layer" hidden>
+    <video id="html-player" playsinline></video>
+    <div class="video-shade" id="videoShade">
+      <div class="video-head"><span class="live-dot">●</span> <span id="video-kind">LECTURE</span><span id="video-title">Titre</span></div>
+      <div id="video-live-programme" class="video-live-programme" hidden></div>
+      <div class="video-bottom"><div id="video-message" role="status" aria-live="polite"></div>
+      <div id="video-failure" class="video-failure" hidden>
+        <button class="nav-btn video-command" data-video-action="retry">Réessayer</button>
+        <button class="nav-btn video-command" data-video-action="return">Retour</button>
+      </div><div id="video-controls" class="video-controls">
+        <div id="video-timeline" class="video-timeline">
+          <span id="video-current">0:00</span>
+          <div class="video-track">
+            <div id="video-seek-preview" hidden>
+              <div id="video-seek-frame" hidden><img alt="" referrerpolicy="no-referrer"></div>
+              <span id="video-seek-time"></span>
+            </div>
+            <input id="video-progress" data-video-action="timeline" type="range" min="0" max="1" value="0" aria-label="Position de lecture" aria-describedby="timeline-help" disabled>
+          </div>
+          <span id="video-duration">—</span>
+        </div>
+        <div id="timeline-help">Faites glisser le curseur pour avancer ou reculer.</div>
+        <div class="video-buttons">
+          <button class="nav-btn video-command" data-video-action="rewind">↶ 30 s</button>
+          <button class="nav-btn video-command" data-video-action="toggle">⏸ Pause</button>
+          <button class="nav-btn video-command" data-video-action="forward">30 s ↷</button>
+          <button class="nav-btn video-command" data-video-action="subtitles" aria-haspopup="dialog">Sous-titres</button>
+          <button class="nav-btn video-command" data-video-action="audio" aria-haspopup="dialog">Audio</button>
+          <button class="nav-btn video-command" data-video-action="close">Fermer</button>
+        </div>
+      </div>
+      <div id="live-controls" class="video-buttons" hidden>
+        <button class="nav-btn video-command" data-video-action="previous" aria-label="Chaîne précédente">←</button>
+        <button class="nav-btn video-command" data-video-action="livePlay" hidden>Lire</button>
+        <button class="nav-btn video-command" data-video-action="channels">Chaînes</button>
+        <button class="nav-btn video-command" data-video-action="next" aria-label="Chaîne suivante">→</button>
+        <button class="nav-btn video-command" data-video-action="close">Fermer</button>
+      </div></div>
+    </div>
+    <div class="video-caption" id="videoCaption" hidden></div>
+  </div>
+  <div id="overlay" class="overlay" hidden></div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
